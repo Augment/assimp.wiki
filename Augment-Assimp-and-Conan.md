@@ -45,3 +45,6 @@ Once the remote is available — this can be checked by running `conan remote li
 
 You must specify the name associated with the Augment conan repository after `-r`. The `--all` flag is used to also export the build result to the repository so that for identical configurations — os, compiler, etc. — there's only the need to download the pre-built package and no actual build steps are required.
 
+## Overwriting an existing version
+
+It seems that upon uploading a second, different package for an existing version number, Conan would send back the latest package when requesting that version, but that can mess up with caches and doesn't seem reliable. If a version needs to be overwritten, it is therefore preferable to remove the files first so that after uploading a package for this version, it ends up being the only available package.
